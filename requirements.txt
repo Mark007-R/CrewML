@@ -59,3 +59,9 @@ python-multipart>=0.0.9
 # Day 27: optional shared node-cache backend (docker-compose wires
 # CREWML_REDIS_URL=redis://redis:6379/0; unset => file cache, no server needed)
 redis>=5.0
+
+# --- Deploy / diagram scripts ---
+# scripts/deploy_hf_space.py uploads the Space with huggingface_hub;
+# assets/make_architecture.py draws with Pillow (also pulled in by matplotlib).
+huggingface_hub>=0.24
+pillow>=10.0

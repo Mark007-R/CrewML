@@ -115,7 +115,11 @@ All generated code runs in a sandboxed executor: import allowlist, no network eg
 
 ## Quickstart
 
+Python 3.11 (the Docker images use it; `pandas==2.1.4` has no wheels past 3.12).
+
 ```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env                 # add GROQ_API_KEY, or leave blank for mock mode
 python scripts/prepare_datasets.py   # download + split + seal the 5 datasets

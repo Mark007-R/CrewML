@@ -605,7 +605,7 @@ def run_feature_engineer(
             meta.update(source="fallback", fallback_reason=gen["reason"])
     else:
         meta["source"] = "default"
-        meta["reason"] = "mock_mode" if config.is_mock_mode() else "disabled"
+        meta["reason"] = "disabled" if not _llm_enabled(with_llm) else "mock_mode"
 
     # Deterministic default path (also validated, so a report can trust it ran).
     meta["validation"] = _validate_fe(DEFAULT_FE_SOURCE, dataset_key)
