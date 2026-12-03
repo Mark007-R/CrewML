@@ -609,7 +609,7 @@ def run_planner(
     if _llm_enabled(with_llm) and not config.is_mock_mode():
         plan["llm_narrative"] = _llm_narrative(plan)
     else:
-        reason = "mock_mode" if config.is_mock_mode() else "disabled"
+        reason = "disabled" if not _llm_enabled(with_llm) else "mock_mode"
         plan["llm_narrative"] = {
             "source": "unavailable", "is_mock": config.is_mock_mode(),
             "reason": reason, "text": None,

@@ -490,7 +490,7 @@ def run_critic(
     if _llm_enabled(with_llm) and not config.is_mock_mode():
         critique["llm_narrative"] = _llm_narrative(critique)
     else:
-        reason = "mock_mode" if config.is_mock_mode() else "disabled"
+        reason = "disabled" if not _llm_enabled(with_llm) else "mock_mode"
         critique["llm_narrative"] = {
             "source": "unavailable", "is_mock": config.is_mock_mode(),
             "reason": reason, "text": None,
