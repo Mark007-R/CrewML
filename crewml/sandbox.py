@@ -66,6 +66,9 @@ DEFAULT_ALLOWED_IMPORTS: frozenset[str] = frozenset(
         # sklearn.utils.validation — pure adapter code, no IO at import.
         # Found on Day 27: the container's fresher sklearn hit the guard.
         "narwhals",
+        # joblib >= 1.6 depends on cloudpickle and imports it at import time
+        # (earlier releases vendored it under joblib.externals).
+        "cloudpickle",
         # legacy import shims some wheels still touch at runtime
         "setuptools", "pkg_resources",
     }
